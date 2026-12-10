@@ -1,1 +1,52 @@
 
+# ── Ambientes virtuais ──────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+ 
+# ── Python ──────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+ 
+# ── Jupyter ─────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+ 
+# ── Streamlit / segredos ────────────────────────────
+.streamlit/secrets.toml
+.env
+.env.*
+*.key
+*.pem
+ 
+# ── Dados ───────────────────────────────────────────
+# A pasta data/ É versionada (.csv e .parquet do projeto).
+# Ignore apenas duplicatas, temporários e arquivos grandes demais.
+data/*.xlsx
+data/*.xls
+data/*.zip
+data/tmp/
+data/*.tmp
+# GitHub recusa arquivos > 100 MB: se for o caso, descreva a fonte no README
+# e ignore o arquivo aqui (ex.: data/raw/base_grande.csv).
+ 
+# ── Modelos pesados ─────────────────────────────────
+*.pkl
+*.joblib
+*.h5
+ 
+# ── Editores e sistema operacional ──────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
