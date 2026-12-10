@@ -1,1 +1,14 @@
+# Dependências usadas no notebook/01_exploracao_dados.ipynb
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
 
+# Para abrir e executar o notebook localmente
+notebook>=7.0
+ipykernel>=6.29
+
+# Previstas no escopo (Sprints 4 e 5), ainda não utilizadas no repositório.
+# Descomente quando o código for adicionado.
+# scikit-learn>=1.4
+# streamlit>=1.35
