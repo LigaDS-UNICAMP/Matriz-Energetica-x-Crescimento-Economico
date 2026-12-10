@@ -1,117 +1,111 @@
-# 📊 [Nome do Projeto]
+📊 Matriz Energética x Crescimento Econômico
 
-![UNICAMP](https://img.shields.io/badge/Institui%C3%A7%C3%A3o-UNICAMP-red)
-![LigaDS](https://img.shields.io/badge/Liga-LigaDS-blue)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
+Mostrar imagem Mostrar imagem Mostrar imagem Mostrar imagem
 
-> **Resumo Executivo:** Escreva aqui em 2 ou 3 linhas qual problema de negócio ou pesquisa este projeto resolve, qual base de dados foi utilizada e qual o principal entregável (ex: modelo preditivo, dashboard interativo, análise de segmentação).
+Resumo Executivo: Investigação da relação entre a composição da matriz energética dos países e o seu desempenho econômico ao longo do tempo. A base utilizada é o Energy Data do Our World in Data (23.232 observações país-ano, 130 variáveis, 1900–2025). O entregável desta versão é a análise exploratória (EDA) de 165 países entre 1972 e 2022; clusterização (K-Means), regressão linear exploratória e aplicação em Streamlit fazem parte do escopo, mas ainda não estão neste repositório.
 
-🔗 **[Acesse o Dashboard Interativo (Live Demo)](#)** *(adicione o link do Streamlit Cloud quando publicar)*
+📌 Contexto e Objetivos
 
----
+A transição energética é um dos principais desafios econômicos e ambientais do século XXI. Governos e instituições defendem a expansão das fontes renováveis como estratégia de crescimento sustentável, mas a relação entre matriz energética e desenvolvimento econômico continua complexa e multifatorial: algumas economias desenvolvidas têm alta participação de renováveis, enquanto outras ainda dependem fortemente de combustíveis fósseis.
 
-## 📌 Contexto e Objetivos
+As perguntas norteadoras do projeto:
 
-Explique brevemente o cenário do problema e liste os objetivos principais do projeto:
+A dependência de combustíveis fósseis está associada a maior crescimento econômico?
+Países em transição energética apresentam comportamento distinto?
+Existem "perfis energéticos" globais?
+A matriz energética pode explicar parte da variação no crescimento do PIB?
 
-- **Objetivo 1:** Realizar a limpeza, tratamento e análise exploratória dos dados (EDA).
-- **Objetivo 2:** Identificar padrões e gerar insights acionáveis sobre [tema].
-- **Objetivo 3:** Construir e validar um modelo de Machine Learning / aplicação interativa.
+Objetivos:
 
----
-
-## 🗂️ Estrutura do Repositório
-
-```text
-├── data/               # Bases de dados brutas e tratadas (.csv, .parquet)
-├── images/             # Gráficos e capturas de tela utilizados na documentação
-├── notebook/           # Jupyter Notebooks com a exploração e modelagem
-├── src/                # Scripts Python da aplicação (ex: app.py em Streamlit)
+Objetivo 1: Realizar a limpeza, tratamento e análise exploratória dos dados (EDA). ✅ Concluído
+Objetivo 2: Identificar perfis estruturais de países por clusterização (K-Means, com PCA para visualização). ⏳ Previsto — fora desta versão
+Objetivo 3: Avaliar o poder explicativo de variáveis energéticas sobre o PIB (regressão linear, treino/teste, MAE e RMSE) e construir uma aplicação interativa em Streamlit. ⏳ Previsto — fora desta versão
+🗂️ Estrutura do Repositório
+text
+├── data/               # owid-energy-data.csv (base bruta do Our World in Data)
+├── images/             # Gráficos exportados do notebook e usados neste README
+├── notebook/           # 01_exploracao_dados.ipynb (EDA)
+├── src/                # Reservado para o app Streamlit (Sprint 5)
 ├── .gitignore          # Arquivos ignorados pelo controle de versão
 ├── requirements.txt    # Dependências e bibliotecas do projeto
 └── README.md           # Documentação principal do projeto
-```
+🚀 Cronograma de Desenvolvimento (Sprints)
+🔹 Sprint 1 — Definição do Problema, Entendimento da Base e Preparação dos Dados ✅
+Fonte dos Dados: Our World in Data — Energy Data (CSV direto)
+Recorte: linhas com PIB (gdp) disponível, últimos 50 anos da série (1972–2022) e apenas países com código ISO de 3 letras, o que remove agregados regionais como "World" ou "Europe". Resultado: 165 países e 7.641 observações país-ano.
+Variáveis selecionadas: gdp, population, primary_energy_consumption, energy_per_capita, energy_per_gdp, renewables_share_energy, fossil_share_energy e emissões de gases de efeito estufa per capita (ghg_per_capita, calculada a partir de greenhouse_gas_emissions / population).
+Notebook: notebook/01_exploracao_dados.ipynb
+🔹 Sprint 2 — Análise Exploratória, Estrutural e Formulação de Hipóteses ✅
+Principais etapas: distribuições, evolução temporal, correlações de Pearson e comparação entre países. O trabalho foi dividido em duas frentes: ambiental (renováveis, fósseis e emissões) e econômica (PIB e intensidade energética).
+Notebook: notebook/01_exploracao_dados.ipynb
+🔹 Sprint 3 — Capacitação em Modelagem Preditiva
+Sprint formativa (regressão vs. classificação, treino/teste, overfitting, métricas). Sem código no repositório.
+🔹 Sprint 4 — Clusterização e Modelagem Exploratória ⏳
+Abordagem prevista: K-Means com variáveis normalizadas e interpretação econômica dos grupos; regressão linear para o PIB com treino/teste.
+Métricas previstas: MAE e RMSE.
+Resultado: ainda não incluído neste repositório.
+🔹 Sprint 5 — Desenvolvimento em Streamlit ⏳
+Ferramenta prevista: Streamlit (src/app.py), com comparação entre países e visualização dos clusters.
+Resultado: ainda não incluído neste repositório.
+🔹 Sprint 6 — Revisão Crítica e Apresentação Final
+Revisão do pipeline, discussão de limitações e organização do repositório (este README).
+💡 Principais Insights e Resultados
 
----
+Todos os números abaixo são do recorte descrito na Sprint 1 (1972–2022, 165 países).
 
-## 🚀 Cronograma de Desenvolvimento (Sprints)
+Evolução da participação de renováveis
 
-### 🔹 Sprint 1 — Entendimento do Problema e Análise Exploratória (EDA)
-- **Fonte dos Dados:** [Nome do Dataset e link]
-- **Principais etapas:** Tratamento de valores ausentes, análise de distribuições, correlações e levantamento de hipóteses.
-- **Notebook:** `notebook/01_exploracao_dados.ipynb`
+Insight 1 — Renováveis e emissões: a participação de renováveis na matriz tem correlação negativa moderada com as emissões de gases de efeito estufa per capita (Pearson = −0,38, 1.817 observações país-ano). Países com mais renováveis tendem a emitir menos, mas a relação está longe de ser determinística.
 
-### 🔹 Sprint 2 — Modelagem e Avaliação
-- **Abordagem:** [Regressão / Classificação / Clusterização]
-- **Métricas avaliadas:** [Ex: RMSE, R², F1-Score, ROC-AUC]
-- **Resultado:** O modelo [Nome do Modelo] atingiu [valor da métrica], superando o baseline em [X%].
+Renováveis vs emissões per capita
 
-### 🔹 Sprint 3 — Deploy e Visualização Interativa
-- **Ferramenta:** Streamlit (`src/app.py`)
-- **Funcionalidades:** Filtros dinâmicos, visualização de KPIs e simulação de previsões em tempo real.
+Insight 2 — Renováveis e PIB: quase não há associação linear entre o PIB e a participação de renováveis (−0,04). A correlação entre PIB e consumo de energia primária é de 0,96, o que reflete sobretudo o tamanho das economias.
 
----
+Correlação entre variáveis
 
-## 💡 Principais Insights e Resultados
+PIB vs participação de renováveis
 
-*(Substitua pelos gráficos salvos na pasta `images/` e destaque as descobertas mais relevantes)*
+Insight 3 — Renováveis e fósseis: as duas participações são fortemente opostas (−0,89), então a transição energética aparece como substituição de uma fonte pela outra.
+Insight 4 — Perfis extremos: entre 2020 e 2022, Islândia (84,2%), Noruega (70,6%) e Suécia (51,2%) lideram o uso de renováveis, seguidas por Brasil (46,1%) e Nova Zelândia (41,0%). No outro extremo, Turcomenistão, Trinidad e Tobago, Kuwait, Arábia Saudita e Catar têm quase 100% de matriz fóssil. Considerando todo o período 1972–2022, quatro dos cinco países com menor participação de renováveis são do Oriente Médio (Kuwait, Arábia Saudita, Catar e Omã).
 
-![Exemplo de Gráfico](images/seu_grafico_aqui.png)
+⚠️ Limitações: esta é uma análise exploratória. Correlação não implica causalidade, e a EDA usa o nível do PIB, não o seu crescimento (a pergunta central do projeto). A modelagem preditiva e a clusterização ainda não foram incluídas.
 
-- **Insight 1:** [Descreva uma descoberta clara apoiada pelos números].
-- **Insight 2:** [Descreva outra descoberta relevante].
+▶️ Como Executar Localmente (Passo a Passo)
 
----
+Pré-requisitos: Ter o Python (marque "Add python.exe to PATH" na instalação) e o Git instalados no computador.
 
-## ▶️ Como Executar Localmente (Passo a Passo)
-
-> **Pré-requisitos:** Ter o [Python](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"* na instalação) e o [Git](https://git-scm.com/downloads) instalados no computador.
-
-1. **Abra o terminal na pasta desejada:**
-   * No Windows, abra o Explorador de Arquivos, entre na pasta onde deseja salvar o projeto (ex: `Documentos`), clique na barra de endereço lá em cima, digite `cmd` e pressione **Enter**.
-
-2. **Baixe o projeto (clone) e entre na pasta dele:**
-   *(Execute um comando por vez, apertando **Enter** após cada linha)*
-   ```bash
-   git clone https://github.com/LigaDS-UNICAMP/[nome-do-repositorio].git
-   ```
-   ```bash
-   cd [nome-do-repositorio]
-   ```
-
-3. **Crie um ambiente virtual isolado (`venv`):**
-   ```bash
-   python -m venv venv
-   ```
-
-4. **Ative o ambiente virtual:**
-   * **No Windows (Prompt de Comando / CMD):**
-```bash
+Abra o terminal na pasta desejada:
+No Windows, abra o Explorador de Arquivos, entre na pasta onde deseja salvar o projeto (ex: Documentos), clique na barra de endereço lá em cima, digite cmd e pressione Enter.
+Baixe o projeto (clone) e entre na pasta dele: (Execute um comando por vez, apertando Enter após cada linha)
+bash
+git clone https://github.com/LigaDS-UNICAMP/Matriz-Energetica-x-Crescimento-Economico.git
+bash
+cd Matriz-Energetica-x-Crescimento-Economico
+Crie um ambiente virtual isolado (venv):
+bash
+python -m venv venv
+Ative o ambiente virtual:
+No Windows (Prompt de Comando / CMD):
+bash
 venv\Scripts\activate
-```
-   * **No Linux / macOS:**
-```bash
+No Linux / macOS:
+bash
 source venv/bin/activate
-```
-   *(Você saberá que funcionou quando aparecer `(venv)` no início da linha do terminal.)*
 
-5. **Instale as bibliotecas necessárias:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+(Você saberá que funcionou quando aparecer (venv) no início da linha do terminal.)
 
-6. **Execute a aplicação interativa:**
-   ```bash
-   streamlit run src/app.py
-   ```
-   * Se o terminal pedir seu e-mail na primeira vez, basta apertar **Enter** em branco. O dashboard abrirá automaticamente no navegador (`http://localhost:8501`).
+Instale as bibliotecas necessárias:
+bash
+pip install -r requirements.txt
+Abra o notebook de análise:
+bash
+jupyter notebook notebook/01_exploracao_dados.ipynb
+O navegador abrirá automaticamente. Use Kernel → Restart & Run All para reproduzir todas as análises. A base data/owid-energy-data.csv já acompanha o repositório; para atualizá-la, baixe a versão mais recente pelo CSV direto e substitua o arquivo na pasta data/.
+👥 Equipe Responsável
+Maria Eduarda de Souza Gomes — Responsável pelo projeto · GitHub
+João e Raissa — Análise Exploratória (frente ambiental) · GitHub
+Victor e Duda — Análise Exploratória (frente econômica) · GitHub
+Liga de Ciência de Dados (UNICAMP) — Gestão & Revisão Técnica
+<!-- TODO: completar sobrenomes e links de GitHub dos membros (nomes extraídos dos cabeçalhos do notebook). -->
 
----
-
-## 👥 Equipe Responsável
-
-- **[Nome do Membro 1]** — *Project Owner / Modelagem* · [GitHub](https://github.com/)
-- **[Nome do Membro 2]** — *Análise Exploratória / Visualização* · [GitHub](https://github.com/)
-- **Liga de Ciência de Dados (UNICAMP)** — *Gestão & Revisão Técnica*
+Fonte dos dados: Our World in Data — Energy Data.
